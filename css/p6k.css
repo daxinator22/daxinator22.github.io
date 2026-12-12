@@ -901,6 +901,35 @@ body.font-4 {
   margin: 16px 0 0;
 }
 
+.p6k-section .p6k-chives-terms,
+.p6k-chives-terms {
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 10px 0 0;
+}
+
+.p6k-macos-cta-card p.p6k-chives-terms {
+  margin-top: 14px;
+}
+
+.p6k-chives-terms a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.p6k-chives-terms a:hover {
+  color: #bbf7d0;
+}
+
+.p6k-chives-cta-actions {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
 .p6k-chives-store-badge {
   align-self: center;
   display: inline-block;
@@ -988,4 +1017,115 @@ body.font-4 {
   .p6k-chives-screen-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+/* Chives Beta Tester Terms (beta-terms.html) */
+.p6k-terms {
+  background: var(--p6k-surface);
+}
+
+.p6k-terms-body {
+  background: #fff;
+  border: 1px solid var(--p6k-border);
+  border-radius: 24px;
+  margin: 0 auto;
+  max-width: 820px;
+  padding: clamp(28px, 5vw, 56px);
+}
+
+.p6k-terms-body h1 {
+  color: var(--p6k-slate);
+  font-size: clamp(34px, 5vw, 52px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  margin-bottom: 24px;
+}
+
+.p6k-terms-brand {
+  display: inline-flex;
+  margin-bottom: 28px;
+}
+
+.p6k-terms-brand span {
+  color: var(--p6k-slate);
+}
+
+.p6k-terms-brand:hover span {
+  color: var(--p6k-orange);
+}
+
+.p6k-terms-meta {
+  border-bottom: 1px solid var(--p6k-border);
+  display: grid;
+  gap: 6px;
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+}
+
+.p6k-terms-meta div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.p6k-terms-meta dt {
+  color: var(--p6k-slate);
+  font-weight: 800;
+  min-width: 80px;
+}
+
+.p6k-terms-meta dd {
+  color: var(--p6k-muted);
+  margin: 0;
+}
+
+.p6k-terms-body h2 {
+  font-size: clamp(28px, 4vw, 36px);
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+
+.p6k-terms-body h3 {
+  color: var(--p6k-slate);
+  font-size: 21px;
+  font-weight: 700;
+  margin: 36px 0 10px;
+}
+
+.p6k-terms-body p,
+.p6k-terms-body li {
+  color: #475467;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.p6k-terms-body ul {
+  list-style: disc;
+  margin: 0 0 16px;
+  padding-left: 24px;
+}
+
+.p6k-terms-body li {
+  display: list-item;
+  list-style: disc;
+  margin-bottom: 6px;
+}
+
+.p6k-terms-body p {
+  margin-bottom: 14px;
+}
+
+.p6k-terms-body .p6k-eyebrow {
+  color: var(--p6k-orange);
+}
+
+.p6k-terms-body strong {
+  color: var(--p6k-slate);
+}
+
+.p6k-terms-body hr {
+  border-color: var(--p6k-border);
+  margin: 40px 0 28px;
+  opacity: 1;
 }
