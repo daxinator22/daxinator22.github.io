@@ -901,6 +901,35 @@ body.font-4 {
   margin: 16px 0 0;
 }
 
+.p6k-section .p6k-chives-terms,
+.p6k-chives-terms {
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 10px 0 0;
+}
+
+.p6k-macos-cta-card p.p6k-chives-terms {
+  margin-top: 14px;
+}
+
+.p6k-chives-terms a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.p6k-chives-terms a:hover {
+  color: #bbf7d0;
+}
+
+.p6k-chives-cta-actions {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
 .p6k-chives-store-badge {
   align-self: center;
   display: inline-block;
