@@ -1042,6 +1042,19 @@ body.font-4 {
   margin-bottom: 24px;
 }
 
+.p6k-terms-brand {
+  display: inline-flex;
+  margin-bottom: 28px;
+}
+
+.p6k-terms-brand span {
+  color: var(--p6k-slate);
+}
+
+.p6k-terms-brand:hover span {
+  color: var(--p6k-orange);
+}
+
 .p6k-terms-meta {
   border-bottom: 1px solid var(--p6k-border);
   display: grid;
