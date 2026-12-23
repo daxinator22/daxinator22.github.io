@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+
+<!--[if IE 8 ]><html class="ie" xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-US" lang="en-US"> <![endif]-->
+<!--[if (gte IE 9)|!(IE)]><!-->
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-US" lang="en-US">
+<!--<![endif]-->
+
+<head>
+    <!-- Google tag (gtag.js) Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RH12DQ3729"></script>
+      <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-RH12DQ3729');
+    </script>
+
+  <meta charset="utf-8">
+  <title>Case Study: How We Ship Chives | P6K Solutions</title>
+  <meta name="author" content="P6K Solutions">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="description" content="How P6K Solutions builds, tests, and releases its own mobile app: CI/CD for iPhone and Android, and a serverless AWS backend defined in Terraform.">
+  <!-- font -->
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="fonts/font-icons.css">
+  <!-- css -->
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" type="text/css" href="css/styles.css">
+  <link rel="stylesheet" type="text/css" href="css/p6k.css">
+
+  <!-- Favicon and Touch Icons  -->
+  <link rel="shortcut icon" href="./wolf_logo.png">
+  <link rel="apple-touch-icon-precomposed" href="./wolf_logo.png">
+
+</head>
+
+<body class="font-4 primary-4">
+
+  <!-- Scroll Top -->
+  <button id="goTop">
+    <span class="border-progress"></span>
+    <span class="icon icon-arrow-right"></span>
+  </button>
+
+  <!-- preload -->
+  <div class="preload preload-container">
+    <div class="preload-logo">
+      <div class="spinner"></div>
+    </div>
+  </div>
+  <!-- /preload -->
+
+  <div id="wrapper">
+    <!-- Header -->
+    <header id="header" class="header-default header-search header-uppercase header-style-2 font-4">
+      <div class="header-top line-bt">
+        <div class="container">
+          <div class="row wrapper-header align-items-center">
+            <div class="col-md-4 col-3 d-xl-none">
+              <a href="#mobileMenu" class="mobile-menu" data-bs-toggle="offcanvas" aria-controls="mobileMenu">
+                <i class="icon icon-categories1"></i>
+              </a>
+            </div>
+            <div class="col-xl-3 col-md-4 col-6">
+              <a href="index.html#home" class="logo-header">
+                <img src="./wolf_logo.png" alt="P6K Solutions logo" class="logo">
+              </a>
+            </div>
+            <div class="col-xl-6 d-none d-xl-block text-center">
+              <nav class="box-navigation text-center">
+                <ul class="box-nav-menu">
+                  <li class="menu-item">
+                    <a href="index.html#home" class="item-link">Home</a>
+                  </li>
+                  <li class="menu-item">
+                    <a href="index.html#about" class="item-link">About Us</a>
+                  </li>
+                  <li class="menu-item position-relative p6k-has-submenu">
+                    <a href="index.html#services" class="item-link">Services</a>
+                    <div class="sub-menu p6k-nav-submenu">
+                      <ul class="menu-list">
+                        <li><a href="index.html#services" class="menu-link-text">All Services</a></li>
+                        <li><a href="macos-hosting.html" class="menu-link-text">macOS Hosting</a></li>
+                      </ul>
+                    </div>
+                  </li>
+                  <li class="menu-item position-relative">
+                    <a href="index.html#contact" class="item-link">Contact Us</a>
+                  </li>
+                </ul>
+              </nav>
+            </div>
+            <div class="col-xl-3 col-md-4 col-3">
+              <ul class="tf-social-icon style-large">
+                <li>
+                  <a href="https://linkedin.com/company/p6k-solutions/" class="social-item social-linkedin" aria-label="P6K Solutions on LinkedIn" target="_blank" rel="noopener noreferrer"><i
+                      class="icon icon-linkedin"></i></a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <!-- /Header -->
+
+    <!-- Hero -->
+    <section class="p6k-hero p6k-home-hero">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <p class="p6k-eyebrow">Case study: our own product</p>
+            <h1>Merge the change. Testers get the build.</h1>
+            <p class="p6k-hero-copy">Chives is a meal-planning app we built and run ourselves, now in beta on iPhone and Android. This is the delivery pipeline and AWS setup behind it.</p>
+            <div class="p6k-hero-actions">
+              <a href="index.html#contact" class="p6k-btn p6k-btn-primary">Let's Talk</a>
+              <a href="#pipeline" class="p6k-btn p6k-btn-secondary">See the Pipeline</a>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="p6k-hero-panel" aria-label="Chives release path">
+              <div class="p6k-panel-row"><span>pull request</span><i></i><strong>checked</strong></div>
+              <div class="p6k-panel-row"><span>merge</span><i></i><strong>built</strong></div>
+              <div class="p6k-panel-row"><span>bundle</span><i></i><strong>signed</strong></div>
+              <div class="p6k-panel-row"><span>Google Play</span><i></i><strong>published</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- /Hero -->
+
+    <!-- Problem -->
+    <section class="p6k-section">
+      <div class="container">
+        <div class="p6k-section-heading p6k-section-heading-wide">
+          <p class="p6k-eyebrow">The problem</p>
+          <h2>Two app stores, one backend, no release team.</h2>
+          <p class="p6k-lead">We're a small team with other work to do, like most teams without a platform engineer. Every hour spent building, signing, and uploading by hand is an hour not spent on the app. We needed releases that run themselves and a backend that doesn't need looking after.</p>
+        </div>
+      </div>
+    </section>
+    <!-- /Problem -->
+
+    <!-- Pipeline -->
+    <section id="pipeline" class="p6k-section p6k-assessment">
+      <div class="container">
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-5">
+            <p class="p6k-eyebrow">The delivery pipeline</p>
+            <h2>What happens to every change</h2>
+            <p class="p6k-lead">GitHub Actions checks the code and ships Android. Xcode Cloud builds iPhone. Nobody has to remember the steps.</p>
+          </div>
+          <div class="col-lg-7">
+            <ol class="p6k-assessment-steps">
+              <li><h3>Checks run on every pull request</h3><p>Linting, type checks, more than 650 automated tests, and a trial build, so problems show up before the merge.</p></li>
+              <li><h3>A merge starts both release builds</h3><p>Each one generates its native project from the same source, so there are no hand-edited Android or iPhone projects to drift apart.</p></li>
+              <li><h3>The Android build is signed and verified</h3><p>The pipeline numbers each build, signs it, and stops if the signing key is missing or is only a debug key.</p></li>
+              <li><h3>Testers get it through Google Play</h3><p>The pipeline publishes to our closed testing track using short-lived credentials, so there is no Google key stored in GitHub to leak.</p></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- /Pipeline -->
+
+    <!-- Cloud -->
+    <section class="p6k-section p6k-services">
+      <div class="container">
+        <div class="p6k-section-heading p6k-section-heading-wide">
+          <p class="p6k-eyebrow">The cloud infrastructure</p>
+          <h2>A backend on AWS with no servers to patch.</h2>
+          <p class="p6k-lead">Chives runs on API Gateway, Lambda, DynamoDB, and Cognito. It handles sign-in, keeps families in sync in real time, and uses AI to read recipes from links, photos, and cookbooks.</p>
+        </div>
+        <div class="p6k-card-grid">
+          <article class="p6k-service-card"><i class="icon icon-stack"></i><h4>Defined in Terraform</h4><p>The API, database, sign-in, permissions, and DNS records are written as code, so changes can be reviewed before they are applied.</p></article>
+          <article class="p6k-service-card"><i class="icon icon-protection"></i><h4>Narrow access</h4><p>Each function has its own role with only the permissions it needs. Calls to the AI service use short-lived credentials instead of a stored API key.</p></article>
+          <article class="p6k-service-card"><i class="icon icon-database"></i><h4>Data that is hard to lose</h4><p>The family database has deletion protection and point-in-time recovery, so a bad change does not have to mean lost data.</p></article>
+          <article class="p6k-service-card"><i class="icon icon-coin-dollar"></i><h4>Limits on spending</h4><p>Serverless pricing follows use, and request limits and a daily quota cap how much AI usage the app can run up.</p></article>
+          <article class="p6k-service-card"><i class="icon icon-note"></i><h4>Logs that expire</h4><p>Every function keeps its own logs for a set period, so they are there to debug with and do not pile up on the bill.</p></article>
+          <article class="p6k-service-card"><i class="icon icon-check"></i><h4>Testable without AWS</h4><p>The backend has its own automated tests, which run on a laptop with no cloud account.</p></article>
+        </div>
+      </div>
+    </section>
+    <!-- /Cloud -->
+
+    <!-- Outcome -->
+    <section class="p6k-section p6k-process">
+      <div class="container">
+        <div class="p6k-section-heading p6k-section-heading-wide">
+          <p class="p6k-eyebrow">The outcome</p>
+          <h2>Releasing is part of merging.</h2>
+          <p class="p6k-lead">When a change passes its checks and merges, the Android build reaches testers and the iPhone build is archived without anyone running a release. The steps live in the repository, next to written setup instructions, where the next developer can find them.</p>
+          <p class="p6k-lead mt-3">We bring the same habits to client work: automate the release, write the infrastructure down, and leave documentation behind.</p>
+        </div>
+      </div>
+    </section>
+    <!-- /Outcome -->
+
+    <!-- CTA -->
+    <section class="p6k-section p6k-macos-cta">
+      <div class="container">
+        <div class="p6k-macos-cta-card">
+          <div>
+            <p class="p6k-eyebrow">Where to start</p>
+            <h2>Want releases this uneventful?</h2>
+            <p>Start with a Release &amp; Cloud Assessment. We review your AWS setup and delivery process and give you a written, prioritized fix list.</p>
+          </div>
+          <a href="index.html#assessment" class="p6k-btn p6k-btn-primary">See the Assessment</a>
+        </div>
+      </div>
+    </section>
+    <!-- /CTA -->
+
+    <!-- Footer -->
+    <footer id="footer" class="footer-default xl-pb-70">
+      <div class="footer-top" style="padding: 0">
+        <div class="container">
+          <div class="footer-top-wrap">
+            <div class="footer-logo">
+              <a href="index.html">
+                <img src="./wolf_logo.png" class="logo" alt="P6K Solutions logo">
+              </a>
+            </div>
+            <p class="text-dark">Copyright © 2025 by <span class="fw-medium">P6K, LLC.</span> All Rights Reserved.</p>
+            <ul class="p6k-footer-links">
+              <li><a href="macos-hosting.html">macOS Hosting</a></li>
+              <li><a href="chives.html">Chives App</a></li>
+            </ul>
+            <ul class="tf-social-icon style-large">
+              <li>
+                <a href="https://linkedin.com/company/p6k-solutions/" class="social-item social-linkedin" aria-label="P6K Solutions on LinkedIn" target="_blank" rel="noopener noreferrer"><i
+                    class="icon icon-linkedin"></i></a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <!-- Javascript -->
+
+      <!-- mobile menu -->
+      <div class="offcanvas offcanvas-start canvas-mb" id="mobileMenu">
+          <button class="icon-close icon-close-popup" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+          <div class="mb-canvas-content">
+              <div class="mb-body">
+                  <div class="mb-content-top">
+                      <ul class="nav-ul-mb" id="wrapper-menu-navigation">
+                      </ul>
+                  </div>
+              </div>
+          </div>
+      </div>
+      <!-- /mobile menu -->
+
+      <script src="js/bootstrap.min.js"></script>
+      <script src="js/jquery.min.js"></script>
+      <script src="js/lazysize.min.js"></script>
+      <script src="js/main.js"></script>
+    </footer>
+  </div>
+</body>
+
+</html>
