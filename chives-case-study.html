@@ -112,7 +112,7 @@
           <div class="col-lg-7">
             <p class="p6k-eyebrow">Case study: our own product</p>
             <h1>Merge the change. Testers get the build.</h1>
-            <p class="p6k-hero-copy">Chives is a meal-planning app we built and run ourselves, now in beta on iPhone and Android. This is the delivery pipeline and AWS setup behind it.</p>
+            <p class="p6k-hero-copy">Chives is a meal-planning app we built and run ourselves, now in beta on iPhone and Android. This is the delivery pipeline and cloud infrastructure behind it.</p>
             <div class="p6k-hero-actions">
               <a href="index.html#contact" class="p6k-btn p6k-btn-primary">Let's Talk</a>
               <a href="#pipeline" class="p6k-btn p6k-btn-secondary">See the Pipeline</a>
@@ -139,6 +139,12 @@
           <h2>Two app stores, one backend, no release team.</h2>
           <p class="p6k-lead">We're a small team with other work to do, like most teams without a platform engineer. Every hour spent building, signing, and uploading by hand is an hour not spent on the app. We needed releases that run themselves and a backend that doesn't need looking after.</p>
         </div>
+        <div class="p6k-tech-stack">
+          <div><h3>App</h3><ul class="p6k-tech-tags" aria-label="Technologies"><li>React Native</li><li>Expo</li><li>TypeScript</li><li>Jest</li></ul></div>
+          <div><h3>Delivery</h3><ul class="p6k-tech-tags" aria-label="Technologies"><li>GitHub Actions</li><li>Xcode Cloud</li><li>Google Play</li></ul></div>
+          <div><h3>Backend on AWS</h3><ul class="p6k-tech-tags" aria-label="Technologies"><li>Lambda</li><li>API Gateway</li><li>DynamoDB</li><li>Cognito</li><li>CloudWatch</li><li>Route 53</li><li>Python</li></ul></div>
+          <div><h3>Infrastructure and access</h3><ul class="p6k-tech-tags" aria-label="Technologies"><li>Terraform</li><li>Docker</li><li>AWS IAM</li><li>Google Cloud Workload Identity Federation</li></ul></div>
+        </div>
       </div>
     </section>
     <!-- /Problem -->
@@ -157,7 +163,7 @@
               <li><h3>Checks run on every pull request</h3><p>Linting, type checks, more than 650 automated tests, and a trial build, so problems show up before the merge.</p></li>
               <li><h3>A merge starts both release builds</h3><p>Each one generates its native project from the same source, so there are no hand-edited Android or iPhone projects to drift apart.</p></li>
               <li><h3>The Android build is signed and verified</h3><p>The pipeline numbers each build, signs it, and stops if the signing key is missing or is only a debug key.</p></li>
-              <li><h3>Testers get it through Google Play</h3><p>The pipeline publishes to our closed testing track using short-lived credentials, so there is no Google key stored in GitHub to leak.</p></li>
+              <li><h3>Testers get it through Google Play</h3><p>The pipeline publishes to our closed testing track using short-lived Google Cloud credentials, so there is no Google key stored in GitHub to leak.</p></li>
             </ol>
           </div>
         </div>
@@ -179,7 +185,7 @@
           <article class="p6k-service-card"><i class="icon icon-database"></i><h4>Data that is hard to lose</h4><p>The family database has deletion protection and point-in-time recovery, so a bad change does not have to mean lost data.</p></article>
           <article class="p6k-service-card"><i class="icon icon-coin-dollar"></i><h4>Limits on spending</h4><p>Serverless pricing follows use, and request limits and a daily quota cap how much AI usage the app can run up.</p></article>
           <article class="p6k-service-card"><i class="icon icon-note"></i><h4>Logs that expire</h4><p>Every function keeps its own logs for a set period, so they are there to debug with and do not pile up on the bill.</p></article>
-          <article class="p6k-service-card"><i class="icon icon-check"></i><h4>Testable without AWS</h4><p>The backend has its own automated tests, which run on a laptop with no cloud account.</p></article>
+          <article class="p6k-service-card"><i class="icon icon-check"></i><h4>Testable without the cloud</h4><p>The backend has its own automated tests, which run on a laptop with no cloud account.</p></article>
         </div>
       </div>
     </section>
@@ -205,7 +211,7 @@
           <div>
             <p class="p6k-eyebrow">Where to start</p>
             <h2>Want releases this uneventful?</h2>
-            <p>Start with a Release &amp; Cloud Assessment. We review your AWS setup and delivery process and give you a written, prioritized fix list.</p>
+            <p>Start with a Release &amp; Cloud Assessment. We review your cloud setup and delivery process and give you a written, prioritized fix list.</p>
           </div>
           <a href="index.html#assessment" class="p6k-btn p6k-btn-primary">See the Assessment</a>
         </div>
