@@ -285,7 +285,6 @@ body.font-4 {
 .p6k-result-card,
 .p6k-quote-card,
 .p6k-service-card,
-.p6k-process-grid > div,
 .p6k-team-card {
   border: 1px solid var(--p6k-border);
   border-radius: 24px;
@@ -298,16 +297,6 @@ body.font-4 {
   gap: 18px;
   height: 100%;
   padding: 34px;
-}
-
-.p6k-result-card span {
-  color: var(--p6k-blue);
-  display: block;
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 0.14em;
-  margin-bottom: 8px;
-  text-transform: uppercase;
 }
 
 .p6k-result-card p,
@@ -349,32 +338,6 @@ body.font-4 {
 
 .p6k-services {
   background: #fff;
-}
-
-.p6k-service-group {
-  border-top: 1px solid var(--p6k-border);
-  display: grid;
-  gap: 28px;
-  grid-template-columns: 0.9fr 2fr;
-  padding: 42px 0;
-}
-
-.p6k-service-intro span,
-.p6k-process-grid span {
-  color: var(--p6k-orange);
-  display: block;
-  font-size: 13px;
-  font-weight: 900;
-  letter-spacing: 0.14em;
-  margin-bottom: 12px;
-}
-
-.p6k-service-intro h3 {
-  color: var(--p6k-slate);
-  font-size: 30px;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  margin-bottom: 12px;
 }
 
 .p6k-card-grid {
@@ -421,8 +384,8 @@ body.font-4 {
   width: 56px;
 }
 
-.p6k-service-card h4,
-.p6k-process-grid h4 {
+.p6k-service-card h3,
+.p6k-service-card h4 {
   color: var(--p6k-slate);
   font-size: 21px;
   font-weight: 800;
@@ -430,22 +393,10 @@ body.font-4 {
   margin-bottom: 10px;
 }
 
-.p6k-service-card p,
-.p6k-process-grid p {
+.p6k-service-card p {
   font-size: 15px;
   line-height: 1.65;
   margin-bottom: 0;
-}
-
-.p6k-process-grid {
-  display: grid;
-  gap: 18px;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-.p6k-process-grid > div {
-  background: #fff;
-  padding: 26px;
 }
 
 .p6k-team {
@@ -748,14 +699,6 @@ body.font-4 {
 }
 
 @media (max-width: 1199px) {
-  .p6k-service-group {
-    grid-template-columns: 1fr;
-  }
-
-  .p6k-process-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .p6k-macos-cta-card {
     grid-template-columns: 1fr;
   }
@@ -790,7 +733,6 @@ body.font-4 {
   }
 
   .p6k-card-grid,
-  .p6k-process-grid,
   .p6k-macos-use-grid {
     grid-template-columns: 1fr;
   }
@@ -1064,18 +1006,6 @@ body.font-4 {
   line-height: 1.02;
 }
 
-.p6k-service-card.p6k-service-step {
-  min-height: 0;
-}
-
-.p6k-service-step h4 {
-  font-size: 18px;
-}
-
-.p6k-process-grid > .p6k-process-feature {
-  border: 2px solid var(--p6k-orange);
-}
-
 .p6k-assessment {
   background: var(--p6k-dark);
 }
@@ -1149,8 +1079,8 @@ body.font-4 {
   color: var(--p6k-orange);
 }
 
-.p6k-service-card h4,
-.p6k-service-intro h3 {
+.p6k-service-card h3,
+.p6k-service-card h4 {
   line-height: 1.3;
 }
 
@@ -1198,4 +1128,41 @@ body.font-4 {
   font-weight: 800;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* Homepage services, steps and phone hero */
+.p6k-service-result {
+  margin-top: 12px;
+}
+
+.p6k-service-result strong {
+  color: var(--p6k-slate);
+}
+
+.p6k-assessment-steps .p6k-step-feature {
+  border: 2px solid var(--p6k-orange);
+}
+
+.p6k-result-card {
+  align-content: center;
+}
+
+@media (min-width: 768px) {
+  .p6k-card-grid-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .p6k-home-hero .p6k-hero-panel {
+    display: none;
+  }
+
+  .p6k-home-hero {
+    padding-bottom: 42px;
+  }
+}
+
+.p6k-team {
+  border-top: 1px solid rgba(148, 163, 184, 0.22);
 }
